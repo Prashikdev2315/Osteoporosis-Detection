@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+
+# Model files
+*.pth
+model/
+Prev Models/
+torch_models/
+
+# Training data (exclude datasets/zips)
+UnlabeledDataAugmented/
+*.zip
+*.tar
+*.tar.gz
+
+# Logs and outputs (keep images for documentation)
+# Ignore logs, but not images
+*.log
+
+# Flask static and templates folders (optional, if auto-generated content)
+# If you're writing to these, keep them
+# static/
+# templates/
+
+# Environment and dependency files
+.env
+*.env
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp

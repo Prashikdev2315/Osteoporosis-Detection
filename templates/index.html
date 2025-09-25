@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OsteoDetect</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    color: #003366;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    animation: fadeIn 1.2s ease;
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+    animation: slideDown 1s ease;
+    color: #003366;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: #005b7f;
+    margin-bottom: 30px;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    width: 350px;
+    height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+    animation: fadeInUp 1s ease;
+    color: #003366;
+  }
+
+  .card:hover {
+    transform: scale(1.03);
+  }
+
+  .card h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 15px;
+  }
+
+  .drop-box {
+    width: 100%;
+    height: 160px;
+    border: 2px dashed #80cbc4;
+    background-color: #e0f2f1;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #00695c;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .drop-box:hover {
+    background-color: #b2dfdb;
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+
+  #fileNames {
+    font-size: 14px;
+    color: #005b7f;
+    text-align: center;
+    max-height: 80px;
+    overflow-y: auto;
+    padding: 5px;
+    border-radius: 6px;
+    background-color: #f1fdfd;
+    width: 100%;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+  }
+
+  .btn:hover {
+    background-color: #005f56;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px; /* reduced spacing */
+  }
+
+  .form-field label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+
+  .form-field input,
+  .form-field select {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #80cbc4;
+    border-radius: 6px;
+    background-color: #f1fdfd;
+  }
+
+  .disclaimer {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #004d40;
+    background-color: #e0f2f1;
+    border-left: 4px solid #00796b;
+    padding: 15px;
+    max-width: 900px;
+    line-height: 1.6;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+</style>
+
+</head>
+<body>
+
+  <h1>🦴 OsteoDetect</h1>
+  <p class="subtitle"><b>A simple tool to detect signs of osteoporosis from X-ray images.</b></p>
+
+  <div class="container">
+    <!-- Patient Info Card -->
+    <div class="card">
+      <h2 style="margin-bottom: 1px;">Patient Information</h2>
+      <div class="form-field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required />
+      </div>
+      <div class="form-field">
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="" disabled selected>Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required />
+      </div>
+    </div>
+
+    <!-- X-ray Upload Card -->
+    <div class="card">
+      <h2>Upload X-ray</h2>
+      <div class="upload-area">
+        <form id="uploadForm" method="POST" action="/predict" enctype="multipart/form-data">
+          <label class="drop-box">
+            <p>📁 Drag & Drop X-ray Image<br/>or Click to Browse</p>
+          </label>
+          <input type="file" id="fileUpload" name="xray" accept="image/*" required />
+          <div id="fileNames"></div>
+
+          <!-- Hidden fields for patient data -->
+          <input type="hidden" name="name" id="hiddenName" />
+          <input type="hidden" name="gender" id="hiddenGender" />
+          <input type="hidden" name="dob" id="hiddenDob" />
+
+          <button class="btn" type="submit" id="analyzeBtn" disabled>🔍 Check for Osteoporosis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ <strong>Medical Disclaimer:</strong> This tool provides a basic visual analysis of knee X-ray images and is <strong>not a reliable method for early osteoporosis diagnosis</strong>. For accurate evaluation and medical advice, please consult a licensed healthcare professional and consider undergoing a <strong>DEXA (Dual-Energy X-ray Absorptiometry) scan</strong>, the clinical gold standard for diagnosing osteoporosis.
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileUpload');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const fileNamesDiv = document.getElementById('fileNames');
+    const dropBox = document.querySelector('.drop-box');
+
+    dropBox?.addEventListener('click', () => fileInput.click());
+
+    fileInput?.addEventListener('change', () => {
+      const files = fileInput.files;
+      if (files.length > 0) {
+        analyzeBtn.disabled = false;
+        const namesList = `<strong>Selected File:</strong><br>📄 ${files[0].name}<br>`;
+        fileNamesDiv.innerHTML = namesList;
+      }
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      const dob = document.getElementById('dob').value;
+      const gender = document.getElementById('gender').value;
+
+      if (!name || !dob || !gender) {
+        e.preventDefault();
+        alert("Please fill out all patient details before uploading.");
+        return;
+      }
+
+      document.getElementById('hiddenName').value = name;
+      document.getElementById('hiddenDob').value = dob;
+      document.getElementById('hiddenGender').value = gender;
+    });
+  </script>
+
+</body>
+</html>
